@@ -1,0 +1,54 @@
+# Bedrock AgentCore Chatbot Configuration
+# For use with bedrock-agentcore-starter-toolkit
+
+# Agent Configuration
+agent:
+  # Agent ID (leave blank for initial setup, fill in after creation)
+  agent_id: ""  # Will be created by starter toolkit
+  
+  # Bedrock Model
+  model_id: "anthropic.claude-sonnet-4-5-v2:0"
+  
+  # Model parameters
+  temperature: 0.7      # Creativity level (0.0-1.0)
+  max_tokens: 4096      # Maximum response length
+  top_p: 0.9            # Nucleus sampling
+  
+  # Debug settings
+  debug: false          # Set to true for verbose logging
+
+# MCP Tools - Lambda Functions
+# Update these ARNs after deploying Lambda functions
+mcp_tools:
+  confluence_lambda_arn: "arn:aws:lambda:REGION:ACCOUNT_ID:function:confluence-mcp-tool"
+  servicenow_lambda_arn: "arn:aws:lambda:REGION:ACCOUNT_ID:function:servicenow-mcp-tool"
+
+# Confluence Configuration
+confluence:
+  base_url: "https://your-instance.atlassian.net"
+  secret_name: "bedrock-agent/confluence-credentials"
+  # Secret format in Secrets Manager:
+  # {
+  #   "api_token": "your-api-token",
+  #   "email": "your-email@company.com"
+  # }
+
+# ServiceNow Configuration
+servicenow:
+  base_url: "https://your-instance.service-now.com"
+  secret_name: "bedrock-agent/servicenow-credentials"
+  # Secret format in Secrets Manager:
+  # {
+  #   "username": "your-username",
+  #   "password": "your-password"
+  # }
+
+# AWS Settings
+aws:
+  region: "us-east-1"  # Change to your preferred region
+  
+# Runtime Configuration (for AgentCore Runtime)
+runtime:
+  memory: 512          # MB of memory for the agent
+  timeout: 300         # Timeout in seconds
+  environment: "dev"   # dev, staging, or prod
